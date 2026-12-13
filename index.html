@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aradhya 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffe0ed,#e9ddff,#dff5ff);
+ color:#49334f;text-align:center;
+ min-height:100vh;
+}
+.page{display:none;min-height:100vh;padding:35px 20px;
+ flex-direction:column;justify-content:center;align-items:center}
+.page.active{display:flex}
+.card{background:#ffffffc9;padding:30px 22px;border-radius:25px;
+ max-width:520px;width:100%;box-shadow:0 10px 35px #9b76a333}
+h1{font-size:clamp(2rem,8vw,3rem);color:#d64f91}
+p{font-size:1.08rem;line-height:1.7}
+button{
+ border:0;border-radius:30px;padding:14px 23px;margin:8px;
+ background:#e85d9e;color:white;font-size:16px;
+ cursor:pointer;touch-action:manipulation;
+ position:relative;z-index:5
+}
+button:hover{background:#c83f80}
+.secondary{background:#9474c8}
+.emoji{font-size:55px}
+.small{font-size:13px;opacity:.7}
+#message{font-weight:bold;color:#bd4383;margin:15px}
+</style>
+</head>
+<body>
+
+<section class="page active" id="p0">
+ <div class="card">
+  <div class="emoji">🎀✨</div>
+  <h1>Hey Aradhya!</h1>
+  <p>Ek special insaan ke liye ek special website...</p>
+  <p>Ready for your birthday surprise? 👀</p>
+  <button id="enterUniverse" type="button">Enter the Birthday Universe 💗</button>
+ </div>
+</section>
+
+<section class="page" id="p1">
+ <div class="card">
+  <div class="emoji">🎂</div>
+  <h1>Happy Birthday!</h1>
+  <p>15 December 2026 — the day a legend was born! 💅</p>
+  <p>Aaj ka din sirf tumhara hai. Toh smile karo, cake khao aur enjoy karo!</p>
+  <button onclick="go(2)">Next surprise →</button>
+ </div>
+</section>
+
+<section class="page" id="p2">
+ <div class="card">
+  <div class="emoji">🫶</div>
+  <h1>Friendship Appreciation</h1>
+  <p>Honestly, life mein kuch log randomly aate hain aur memories ka permanent part ban jaate hain.</p>
+  <p>You're one of those people, Aradhya. Stay the same — funny, amazing and wonderfully pagal! 😂</p>
+  <button onclick="go(3)">Continue →</button>
+ </div>
+</section>
+
+<section class="page" id="p3">
+ <div class="card">
+  <div class="emoji">🤣</div>
+  <h1>Joke Machine</h1>
+  <p id="joke">Click below for a terrible joke.</p>
+  <button onclick="newJoke()">Make me laugh 😂</button>
+  <button class="secondary" onclick="go(4)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p4">
+ <div class="card">
+  <div class="emoji">🧠</div>
+  <h1>Birthday Quiz</h1>
+  <p>What's the most important birthday rule?</p>
+  <button onclick="answer(false)">Share your cake</button>
+  <button onclick="answer(true)">Eat the biggest slice 🍰</button>
+  <button onclick="answer(false)">Study all day</button>
+  <p id="quizResult"></p>
+  <button class="secondary" onclick="go(5)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p5">
+ <div class="card">
+  <div class="emoji">🔮</div>
+  <h1>Your Birthday Fortune</h1>
+  <p id="fortune">Your future is loading...</p>
+  <button onclick="newFortune()">Reveal my fortune ✨</button>
+  <button class="secondary" onclick="go(6)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p6">
+ <div class="card">
+  <div class="emoji">💌</div>
+  <h1>Compliment Machine</h1>
+  <p id="compliment">You deserve a compliment today!</p>
+  <button onclick="newCompliment()">Give me one 💗</button>
+  <button class="secondary" onclick="go(7)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p7">
+ <div class="card">
+  <div class="emoji">🎉</div>
+  <h1>A Little Wish</h1>
+  <p>May this year bring you happiness, confidence, success, unforgettable memories and lots of reasons to smile.</p>
+  <p>Keep shining, Aradhya! 🌷</p>
+  <button onclick="confetti()">Make it rain celebrations 🎊</button>
+  <button class="secondary" onclick="go(8)">Next →</button>
+ </div>
+</section>
+
+<section class="page" id="p8">
+ <div class="card">
+  <div class="emoji">📜</div>
+  <h1>A Small Friendship Letter</h1>
+  <p>Dear Aradhya,</p>
+  <p>Words kabhi-kabhi kam pad jaate hain, but I hope you know that you are appreciated. Thanks for all the laughs, random conversations and memories.</p>
+  <p>Never stop being yourself. Happy Birthday once again! 💗</p>
+  <button onclick="go(9)">Final surprise →</button>
+ </div>
+</section>
+
+<section class="page" id="p9">
+ <div class="card">
+  <div class="emoji">👑🎂</div>
+  <h1>That's a Wrap!</h1>
+  <p>Birthday checklist:</p>
+  <p>✅ Smile<br>✅ Eat cake<br>✅ Take pictures<br>✅ Make memories<br>✅ Have the best day ever!</p>
+  <h2>HAPPY BIRTHDAY ARADHYA! 💗</h2>
+  <button onclick="confetti()">Celebrate again 🎉</button>
+  <button class="secondary" onclick="go(0)">Replay from start ↺</button>
+ </div>
+</section>
+
+<div id="celebrations" style="position:fixed;inset:0;pointer-events:none;z-index:10"></div>
+
+<script>
+function go(number){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("p"+number).classList.add("active");
+ window.scrollTo(0,0);
+}
+document.getElementById("enterUniverse").addEventListener("click",function(){
+ go(1);
+});
+
+const jokes=[
+ "Teacher: Why are you late? Student: Because of the sign. Teacher: Which sign? Student: School Ahead, Go Slow! 😂",
+ "Why did the birthday cake go to school? Because it wanted to be a smartie! 🎂",
+ "My brain has too many tabs open. One of them is playing birthday music. 🎶",
+ "What do you call a sleeping birthday girl? A nap queen! 👑",
+ "Birthday calories don't count. That's science. Trust me. 🍰"
+];
+function newJoke(){
+ document.getElementById("joke").textContent=
+ jokes[Math.floor(Math.random()*jokes.length)];
+}
+function answer(correct){
+ document.getElementById("quizResult").textContent=
+ correct?"Correct! Birthday queen knows the rules! 😂":"Wrong! Cake comes first. Always. 🍰";
+}
+const fortunes=[
+ "A year full of happy surprises is waiting for you! ✨",
+ "New memories, new achievements and lots of laughter ahead! 💗",
+ "Your next chapter is going to be amazing! 🌷",
+ "Good things are coming. Keep believing in yourself! 🌟"
+];
+function newFortune(){
+ document.getElementById("fortune").textContent=
+ fortunes[Math.floor(Math.random()*fortunes.length)];
+}
+const compliments=[
+ "Your energy makes ordinary days better! 💗",
+ "You are genuinely one of a kind! 🌷",
+ "Never underestimate how amazing you are! ✨",
+ "Your smile deserves its own spotlight! 🎀",
+ "Keep being your wonderfully unique self! 👑"
+];
+function newCompliment(){
+ document.getElementById("compliment").textContent=
+ compliments[Math.floor(Math.random()*compliments.length)];
+}
+function confetti(){
+ const area=document.getElementById("celebrations");
+ const symbols=["🎉","💗","✨","🎊","🌸","🎂"];
+ for(let i=0;i<35;i++){
+  const item=document.createElement("span");
+  item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  item.style.position="absolute";
+  item.style.left=Math.random()*100+"%";
+  item.style.top="-30px";
+  item.style.fontSize=(20+Math.random()*20)+"px";
+  area.appendChild(item);
+  const duration=1500+Math.random()*2000;
+  item.animate([
+   {transform:"translateY(0) rotate(0deg)",opacity:1},
+   {transform:"translateY(100vh) rotate(600deg)",opacity:0}
+  ],{duration:duration});
+  setTimeout(()=>item.remove(),duration);
+ }
+}
+</script>
+</body>
+</html>
